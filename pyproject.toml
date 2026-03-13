@@ -1,7 +1,14 @@
 [project]
 name = "pymmcore-monorepo"
 version = "0.0.0"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
+dependencies = [
+    "pymmcore-plus",
+    "pymmcore-widgets",
+    "pymmcore-gui",
+    "useq-schema",
+    "ome-writers",
+]
 
 [tool.uv.workspace]
 members = ["packages/*"]
@@ -12,3 +19,13 @@ pymmcore-widgets = { workspace = true }
 pymmcore-gui = { workspace = true }
 useq-schema = { workspace = true }
 ome-writers = { workspace = true }
+
+[tool.uv]
+override-dependencies = [
+    "mkdocs-autorefs>=1.4",
+    "mkdocstrings-python>=2.0.1",
+    "mkdocstrings>=0.30",
+    "pyside6==6.9.1",
+    "pytest-qt>=4.5",
+    "zarr>=3",
+]
