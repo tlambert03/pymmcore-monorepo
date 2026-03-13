@@ -1,0 +1,14 @@
+[project]
+name = "pymmcore-monorepo"
+version = "0.0.0"
+requires-python = ">=3.10"
+
+[tool.uv.workspace]
+members = ["packages/*"]
+
+[tool.uv.sources]
+pymmcore-plus = { workspace = true }
+pymmcore-widgets = { workspace = true }
+pymmcore-gui = { workspace = true }
+useq-schema = { workspace = true }
+ome-writers = { workspace = true }
