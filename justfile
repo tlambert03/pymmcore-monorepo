@@ -4,34 +4,13 @@ UPSTREAM_ORG := "pymmcore-plus"
 @_default:
     @just --list
 
-# Configure remotes: origin=fork, upstream=org
-setup-remotes:
-    @for dir in packages/*/; do \
-        name=$(basename "$dir"); \
-        git -C "$dir" remote set-url origin "https://github.com/{{ GITHUB_USER }}/$name.git" 2>/dev/null \
-            || git -C "$dir" remote add origin "https://github.com/{{ GITHUB_USER }}/$name.git"; \
-        git -C "$dir" remote set-url upstream "https://github.com/{{ UPSTREAM_ORG }}/$name.git" 2>/dev/null \
-            || git -C "$dir" remote add upstream "https://github.com/{{ UPSTREAM_ORG }}/$name.git"; \
-        echo "  $name: origin={{ GITHUB_USER }} upstream={{ UPSTREAM_ORG }}"; \
-    done
-
-# Initialize submodules and configure remotes
+# Initialize submodules and add upstream remote
 init:
     git submodule update --init --recursive
     @for dir in packages/*/; do \
         name=$(basename "$dir"); \
-        git -C "$dir" remote rename origin upstream 2>/dev/null || true; \
-        git -C "$dir" remote add origin "https://github.com/{{ GITHUB_USER }}/$name.git" 2>/dev/null || true; \
+        git -C "$dir" remote add upstream "https://github.com/{{ UPSTREAM_ORG }}/$name.git" 2>/dev/null || true; \
         echo "  $name: origin={{ GITHUB_USER }} upstream={{ UPSTREAM_ORG }}"; \
-    done
-
-# Show remotes for all submodules
-remotes:
-    @for dir in packages/*/; do \
-        name=$(basename "$dir"); \
-        echo "=== $name ==="; \
-        git -C "$dir" remote -v; \
-        echo; \
     done
 
 # Show status of all submodules (branch, dirty, etc.)
@@ -43,7 +22,7 @@ status:
     done
 
 # Fetch from both remotes for all submodules
-fetch:
+fetch: init
     @for dir in packages/*/; do \
         name=$(basename "$dir"); \
         echo "fetching $name..."; \
@@ -52,7 +31,7 @@ fetch:
     done
 
 # Sync all submodules to latest upstream main
-sync:
+sync-main: init
     @for dir in packages/*/; do \
         name=$(basename "$dir"); \
         echo "syncing $name to upstream/main..."; \

@@ -1,15 +1,15 @@
 [submodule "packages/pymmcore-plus"]
 	path = packages/pymmcore-plus
-	url = https://github.com/pymmcore-plus/pymmcore-plus.git
+	url = https://github.com/tlambert03/pymmcore-plus.git
 [submodule "packages/pymmcore-widgets"]
 	path = packages/pymmcore-widgets
-	url = https://github.com/pymmcore-plus/pymmcore-widgets.git
+	url = https://github.com/tlambert03/pymmcore-widgets.git
 [submodule "packages/pymmcore-gui"]
 	path = packages/pymmcore-gui
-	url = https://github.com/pymmcore-plus/pymmcore-gui.git
+	url = https://github.com/tlambert03/pymmcore-gui.git
 [submodule "packages/useq-schema"]
 	path = packages/useq-schema
-	url = https://github.com/pymmcore-plus/useq-schema.git
+	url = https://github.com/tlambert03/useq-schema.git
 [submodule "packages/ome-writers"]
 	path = packages/ome-writers
-	url = https://github.com/pymmcore-plus/ome-writers.git
+	url = https://github.com/tlambert03/ome-writers.git

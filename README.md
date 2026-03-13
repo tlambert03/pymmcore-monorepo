@@ -7,7 +7,7 @@ Each submodule has two remotes: `origin` (personal fork) and `upstream` (org rep
 
 ```bash
 gh repo clone pymmcore-monorepo
-just init  # or just setup-remotes if submodules already cloned
+just init
 ```
 
 ## Workflow
@@ -22,10 +22,4 @@ git push -u origin HEAD
 
 ## Useful commands
 
-| Command | Description |
-|---------|-------------|
-| `just init` | Init submodules + configure remotes (origin=fork, upstream=org) |
-| `just status` | Show branch/commit for all packages |
-| `just remotes` | Show fetch/push URLs |
-| `just fetch` | Fetch from both remotes for all packages |
-| `just sync` | Reset all packages to upstream main |
+run `just` to see all available commands.
